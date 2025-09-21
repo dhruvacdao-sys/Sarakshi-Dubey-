@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Soul Eyes Interactive</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto&display=swap" rel="stylesheet">
+
+<style>
+
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Roboto', sans-serif; }
+
+body, html { width:100%; height:100%; overflow:hidden; }
+
+.page { 
+
+  width:100%; 
+
+  height:100vh; 
+
+  display:none; /* Change: Initially hide all pages */
+
+  justify-content:center; 
+
+  align-items:center; 
+
+  flex-direction:column; 
+
+  position:absolute; 
+
+  top:0; 
+
+  left:0; 
+
+  text-align:center; 
+
+  padding:20px; 
+
+}
+
+.active { 
+
+  display:flex; /* Change: Only show the active page */
+
+}
+
+button { 
+
+  padding:15px 25px; 
+
+  font-size:1.2rem; 
+
+  border:none; 
+
+  border-radius:8px; 
+
+  cursor:pointer; 
+
+  margin-top:20px; 
+
+  background:#ff758c; 
+
+  color:#fff; 
+
+  transition:0.3s; 
+
+}
+
+button:hover { 
+
+  background:#ff7eb3; 
+
+}
+
+h1 { 
+
+  font-family: 'Playfair Display', serif; 
+
+  font-size:3rem; 
+
+  margin-bottom:10px; 
+
+}
+
+p { 
+
+  font-size:1.2rem; 
+
+}
+
+/* Page backgrounds */
+
+#page1 { background: linear-gradient(to bottom, #ff758c, #ff7eb3); }
+
+/* Section 2: Eye image */
+
+#page2 { 
+
+  background: url('https://i.postimg.cc/dh4yHmzP/eye.jpg') center/cover no-repeat; 
+
+  background-size: cover; 
+
+  position: relative;
+
+}
+
+#page2 .overlay { 
+
+  position:absolute; 
+
+  top:0; 
+
+  left:0; 
+
+  width:100%; 
+
+  height:100%; 
+
+  background:rgba(0,0,0,0.6); 
+
+  display:flex; 
+
+  justify-content:center; 
+
+  align-items:center; 
+
+  padding:20px; 
+
+}
+
+.poem-container { 
+
+  max-height:80%; 
+
+  width:90%; 
+
+  overflow-y:auto; 
+
+  display:flex; 
+
+  flex-direction:column; 
+
+  align-items:center; 
+
+}
+
+#poem { 
+
+  color:#fff; 
+
+  font-size:1.2rem; 
+
+  line-height:1.8; 
+
+  text-align:left; 
+
+  width:100%; 
+
+  margin-bottom:20px; 
+
+}
+
+#btn2 { 
+
+  display: none; /* Change: Hide the next button initially */
+
+}
+
+/* Section 3/4 combined: Mountain + reveal button */
+
+#page3 { 
+
+  background: url('https://i.postimg.cc/6ypbbzPt/mountains.jpg') center/cover no-repeat; 
+
+  background-size:cover; 
+
+  position: relative; 
+
+}
+
+#page3 .overlay { 
+
+  position:absolute; 
+
+  top:0; 
+
+  left:0; 
+
+  width:100%; 
+
+  height:100%; 
+
+  background: rgba(0,0,0,0.3); 
+
+  display:flex; 
+
+  justify-content:center; 
+
+  align-items:center; 
+
+  flex-direction:column; 
+
+  padding:20px; 
+
+}
+
+#page3-text { 
+
+  font-size:1.5rem; 
+
+  font-family: 'Playfair Display', serif; 
+
+  color:#fff; 
+
+  max-width:800px; 
+
+  margin-bottom:20px; 
+
+  text-align:center; 
+
+}
+
+#reveal-text { 
+
+  font-size:2rem; 
+
+  font-family: 'Playfair Display', serif; 
+
+  color:#fff; 
+
+  margin-top:30px; 
+
+  opacity:0; 
+
+  transition:opacity 2s ease; 
+
+  text-align:center; 
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="page active" id="page1">
+
+  <h1>HELLOO MY BABYGURLL 💕</h1>
+
+  <button id="btn1">Access granted… welcome to the part of my world reserved only for you.</button>
+
+</div>
+
+<div class="page" id="page2">
+
+  <div class="overlay">
+
+    <div class="poem-container">
+
+      <div id="poem"></div>
+
+      <button id="btn2">Next</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="page" id="page3">
+
+  <div class="overlay">
+
+    <p id="page3-text">Paradise isn’t a place… it’s a person. With the right soul beside me, even the mountains start to sing.</p>
+
+    <button id="btn3">Click to see what I really mean 👀</button>
+
+    <div id="reveal-text">THIS. ALL OF THIS… IS WHAT I SEE IN YOU, Sarakshi Dubey 💖</div>
+
+  </div>
+
+</div>
+
+<script>
+
+const pages = ["page1", "page2", "page3"];
+
+const btn2 = document.getElementById("btn2");
+
+function showPage(index) {
+
+  // Hide all pages by setting their display to 'none'
+
+  pages.forEach(id => document.getElementById(id).style.display = "none");
+
+  // Show the target page by setting its display to 'flex'
+
+  document.getElementById(pages[index]).style.display = "flex";
+
+}
+
+document.getElementById("btn1").addEventListener("click", () => {
+
+  showPage(1); // Navigates to page 2 (the poem page)
+
+  startTypewriter(); // Starts the typewriter effect
+
+});
+
+btn2.addEventListener("click", () => {
+
+  showPage(2); // Correctly navigates from page 2 to page 3
+
+});
+
+document.getElementById("btn3").addEventListener("click", () => {
+
+  document.getElementById("reveal-text").style.opacity = 1;
+
+  document.getElementById("btn3").style.display = "none";
+
+});
+
+const poemText = `The first time I looked into your eyes, I couldn’t just see them — I started reading them.
+
+They looked curious, like they’re searching for something they haven’t found yet.
+
+There’s a spark in them… the kind that hides questions instead of answers.
+
+They’re wide, open, untouched by the world — but still, I can see that little caution, like you’ve already learned not everyone deserves to see what’s behind them.
+
+And honestly? They remind me of someone who laughs loud, but sometimes that laugh is just covering thoughts she keeps to herself.
+
+Someone who says she’s fine because she doesn’t want to burden anyone… but deep down, wishes there was someone who could see through it all without her having to ask.
+
+Your eyes don’t want someone who outshines you. They want someone who notices the little things, who doesn’t rush you, who makes you feel safe enough to finally rest.
+
+Your eyes… they don’t just speak. They pull me in… and I find myself drowning in their depth`;
+
+function startTypewriter() {
+
+  const poemDiv = document.getElementById("poem");
+
+  let i = 0;
+
+  poemDiv.innerHTML = "";
+
+  btn2.style.display = "none"; // Ensure button is hidden at the start of typing
+
+  function type() {
+
+    if (i < poemText.length) {
+
+      if (poemText[i] === "\n") {
+
+        poemDiv.innerHTML += "<br>";
+
+      } else {
+
+        poemDiv.innerHTML += poemText[i];
+
+      }
+
+      i++;
+
+      poemDiv.scrollTop = poemDiv.scrollHeight;
+
+      setTimeout(type, 25);
+
+    } else {
+
+      btn2.style.display = "block"; // Show button when typing is done
+
+    }
+
+  }
+
+  type();
+
+}
+
+</script>
+
+</body>
+
+</html>
+<!-- partial -->
+  
+</body>
+</html>
